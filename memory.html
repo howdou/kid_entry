@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>記憶翻翻樂 - 小朋友遊戲樂園</title>
+
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#FF9F43">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="小朋友遊戲樂園">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="bg-decor" aria-hidden="true">
+    <span class="bubble b1"></span>
+    <span class="bubble b2"></span>
+    <span class="bubble b3"></span>
+    <span class="bubble b4"></span>
+  </div>
+
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <main id="app">
+    <section id="home-screen" class="screen active" aria-label="遊戲主選單">
+      <header class="home-header">
+        <div class="header-left-group">
+          <a href="./index.html" class="back-hub-btn" aria-label="回遊戲大廳">🎡 遊戲大廳</a>
+          <div class="star-bank" title="累積獲得的星星">
+            <span class="star-icon">⭐</span>
+            <span id="total-stars">0</span>
+          </div>
+        </div>
+        <button id="home-sound-btn" class="icon-btn" type="button" aria-label="切換聲音" title="開關聲音">
+          🔊
+        </button>
+      </header>
+
+      <div class="hero">
+        <div class="hero-badge" aria-hidden="true">🃏✨</div>
+        <h1 class="game-title">記憶翻翻樂</h1>
+        <p class="game-subtitle">找一找，哪兩張卡片一樣呢？</p>
+      </div>
+
+      <div class="picker-block">
+        <h2 class="section-label">1. 選一個喜歡的主題</h2>
+        <div id="theme-grid" class="theme-grid" role="radiogroup" aria-label="選擇主題"></div>
+      </div>
+
+      <div class="picker-block">
+        <h2 class="section-label">2. 選卡片數量</h2>
+        <div id="level-grid" class="level-grid" role="radiogroup" aria-label="選擇難度"></div>
+      </div>
+
+      <div class="start-area">
+        <button id="start-btn" class="primary-btn pulse-gentle" type="button">
+          ▶ 開始玩！
+        </button>
+      </div>
+    </section>
+
+    <section id="game-screen" class="screen" aria-label="記憶配對遊戲區">
+      <header class="game-topbar">
+        <div class="topbar-left">
+          <button id="back-home-btn" class="icon-btn" type="button" aria-label="回記憶遊戲選單" title="回選單">
+            🏠
+          </button>
+          <div class="progress-pill" aria-live="polite">
+            <span id="theme-badge">🐾</span>
+            <span id="match-progress">0 / 6</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button id="hint-btn" class="pill-btn hint-btn" type="button" aria-label="提示一組卡片" title="偷看一下">
+            💡 提示
+          </button>
+          <button id="game-sound-btn" class="icon-btn" type="button" aria-label="切換聲音" title="開關聲音">
+            🔊
+          </button>
+          <button id="restart-btn" class="icon-btn" type="button" aria-label="重新開始" title="重新開始">
+            🔄
+          </button>
+        </div>
+      </header>
+
+      <div id="cheer-banner" class="cheer-banner" aria-live="polite">
+        翻開兩張卡片找找看！
+      </div>
+
+      <div class="board-wrapper">
+        <div id="card-board" class="card-board" role="grid" aria-label="記憶卡片區"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="win-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="win-title">
+    <div class="modal-card">
+      <div class="win-stars" id="win-stars" aria-hidden="true">⭐⭐⭐</div>
+      <h2 id="win-title" class="win-title">太棒了！全部配對成功！</h2>
+      <p id="win-summary" class="win-summary">你翻了 8 次就完成了！</p>
+      <div id="rest-reminder" class="rest-reminder hidden">
+        👀 已經玩了 3 局囉！喝口水、看看遠方讓眼睛休息一下吧～
+      </div>
+      <div class="modal-actions">
+        <button id="play-again-btn" class="primary-btn" type="button">🔄 再玩一次</button>
+        <button id="change-theme-btn" class="secondary-btn" type="button">🏠 換個主題</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

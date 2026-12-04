@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>機器人走迷宮 - 小朋友遊戲樂園</title>
+
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#0EA5E9">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="小朋友遊戲樂園">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+
+  <link rel="stylesheet" href="./maze.css">
+</head>
+<body>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <main id="maze-app">
+    <!-- 上方控制列 -->
+    <header class="maze-topbar">
+      <div class="topbar-left">
+        <a href="./index.html" class="hub-btn" aria-label="回遊戲大廳">🎡 大廳</a>
+        <div class="level-tabs" role="radiogroup" aria-label="選擇迷宮大小">
+          <button type="button" class="lvl-tab active" data-level="easy">⭐ 簡單</button>
+          <button type="button" class="lvl-tab" data-level="medium">⭐⭐ 普通</button>
+          <button type="button" class="lvl-tab" data-level="hard">⭐⭐⭐ 超大</button>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <button id="overview-btn" type="button" class="action-pill" title="縮放查看整個大迷宮">
+          🔍 看全圖
+        </button>
+        <button id="new-maze-btn" type="button" class="icon-btn" aria-label="換一個新迷宮" title="換一個新迷宮">
+          🎲
+        </button>
+        <button id="sound-btn" type="button" class="icon-btn" aria-label="開關聲音" title="開關聲音">
+          🔊
+        </button>
+      </div>
+    </header>
+
+    <!-- 狀態提示條 -->
+    <div id="status-bar" class="status-bar" aria-live="polite">
+      👆 按住綠色起點的「機器人」，不放手、不碰牆走到終點 🏁！
+    </div>
+
+    <!-- 迷宮主畫布容器 -->
+    <div id="stage-wrap" class="stage-wrap">
+      <canvas id="maze-canvas" aria-label="機器人走迷宮遊戲畫布"></canvas>
+
+      <!-- 失敗重試彈窗 -->
+      <div id="fail-modal" class="overlay-modal hidden" role="dialog" aria-modal="true" aria-labelledby="fail-title">
+        <div class="modal-box fail-box">
+          <div id="fail-emoji" class="modal-emoji" aria-hidden="true">⚡🤖</div>
+          <h2 id="fail-title" class="modal-title">碰到牆壁囉！</h2>
+          <p id="fail-desc" class="modal-desc">差一點點，再挑戰一次吧！</p>
+          <div class="modal-btns">
+            <button id="retry-same-btn" type="button" class="btn-primary">🔄 再試這一關</button>
+            <button id="retry-new-btn" type="button" class="btn-secondary">🎲 換新迷宮</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 過關慶祝彈窗 -->
+      <div id="win-modal" class="overlay-modal hidden" role="dialog" aria-modal="true" aria-labelledby="win-title">
+        <div class="modal-box win-box">
+          <div id="win-stars" class="modal-emoji" aria-hidden="true">⭐⭐⭐</div>
+          <h2 id="win-title" class="modal-title">太厲害了！安全抵達終點！</h2>
+          <p id="win-desc" class="modal-desc">你一口氣穿過整個迷宮，獲得 3 顆星星！</p>
+          <div id="rest-reminder" class="rest-reminder hidden">
+            👀 已經挑戰成功 3 次囉！喝口水、看看遠方讓眼睛休息一下吧～
+          </div>
+          <div class="modal-btns">
+            <button id="next-maze-btn" type="button" class="btn-primary">🚀 挑戰下一個迷宮</button>
+            <a href="./index.html" class="btn-secondary link-btn">🎡 回遊戲大廳</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="./maze.js"></script>
+</body>
+</html>

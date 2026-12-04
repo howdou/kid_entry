@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>小朋友遊戲樂園</title>
+
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#FF9F43">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="小朋友遊戲樂園">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+
+  <link rel="stylesheet" href="./hub.css">
+</head>
+<body>
+  <div class="bg-decor" aria-hidden="true">
+    <span class="bubble b1"></span>
+    <span class="bubble b2"></span>
+    <span class="bubble b3"></span>
+    <span class="bubble b4"></span>
+  </div>
+
+  <main class="hub-container">
+    <header class="hub-topbar">
+      <div class="brand-chip">🎡 家庭專屬無廣告</div>
+      <div class="star-bank" title="所有遊戲累積獲得的星星">
+        <span>⭐</span>
+        <span id="hub-total-stars">0</span>
+        <span class="star-unit">顆星星</span>
+      </div>
+    </header>
+
+    <section class="hub-hero">
+      <h1 class="hub-title zy-line" aria-label="小朋友遊戲樂園">
+        <span class="zy"><span class="zy-han">小</span><span class="zy-bpmf" aria-hidden="true"><span class="zy-col"><span>ㄒ</span><span>ㄧ</span><span>ㄠ</span></span><span class="zy-tone">ˇ</span></span></span>
+        <span class="zy"><span class="zy-han">朋</span><span class="zy-bpmf" aria-hidden="true"><span class="zy-col"><span>ㄆ</span><span>ㄥ</span></span><span class="zy-tone">ˊ</span></span></span>
+        <span class="zy"><span class="zy-han">友</span><span class="zy-bpmf" aria-hidden="true"><span class="zy-col"><span>ㄧ</span><span>ㄡ</span></span><span class="zy-tone">ˇ</span></span></span>
+        <span class="zy"><span class="zy-han">遊</span><span class="zy-bpmf" aria-hidden="true"><span class="zy-col"><span>ㄧ</span><span>ㄡ</span></span><span class="zy-tone">ˊ</span></span></span>
+        <span class="zy"><span class="zy-han">戲</span><span class="zy-bpmf" aria-hidden="true"><span class="zy-col"><span>ㄒ</span><span>ㄧ</span></span><span class="zy-tone">ˋ</span></span></span>
+        <span class="zy"><span class="zy-han">樂</span><span class="zy-bpmf" aria-hidden="true"><span class="zy-col"><span>ㄌ</span><span>ㄜ</span></span><span class="zy-tone">ˋ</span></span></span>
+        <span class="zy"><span class="zy-han">園</span><span class="zy-bpmf" aria-hidden="true"><span class="zy-col"><span>ㄩ</span><span>ㄢ</span></span><span class="zy-tone">ˊ</span></span></span>
+      </h1>
+      <p class="hub-subtitle">今天想玩哪一個遊戲呢？點一下馬上開始！</p>
+    </section>
+
+    <section class="game-cards" aria-label="遊戲清單">
+      <a href="./memory.html" class="game-card card-memory">
+        <div class="card-badge">記憶力</div>
+        <div class="card-art" aria-hidden="true">
+          <span class="art-main">🃏</span>
+          <span class="art-float f1">🐶</span>
+          <span class="art-float f2">🍓</span>
+        </div>
+        <h2 class="card-title zy-line" aria-label="記憶翻翻樂">
+          <span class="zy"><span class="zy-han">記</span><span class="zy-bpmf" aria-hidden="true"><span class="zy-col"><span>ㄐ</span><span>ㄧ</span></span><span class="zy-tone">ˋ</span></span></span>
+          <span class="zy"><span class="zy-han">憶</span><span class="zy-bpmf" aria-hidden="true"><span class="zy-col"><span>ㄧ</span></span><span class="zy-tone">ˋ</span></span></span>
+          <span class="zy"><span class="zy-han">翻</span><span class="zy-bpmf" aria-hidden="true"><span class="zy-col"><span>ㄈ</span><span>ㄢ</span></span></span></span>
+          <span class="zy"><span class="zy-han">翻</span><span class="zy-bpmf" aria-hidden="true"><span class="zy-col"><span>ㄈ</span><span>ㄢ</span></span></span></span>
+          <span class="zy"><span class="zy-han">樂</span><span class="zy-bpmf" aria-hidden="true"><span class="zy-col"><span>ㄌ</span><span>ㄜ</span></span><span class="zy-tone">ˋ</span></span></span>
+        </h2>
+        <p class="card-desc">翻開卡片找一樣的圖案，還有中文語音陪你認識動物與水果！</p>
+        <div class="card-cta">▶ 玩記憶翻翻樂</div>
+      </a>
+
+      <a href="./maze.html" class="game-card card-maze">
+        <div class="card-badge">專注力</div>
+        <div class="card-art" aria-hidden="true">
+          <span class="art-main">🤖</span>
+          <span class="art-float f1">⚡</span>
+          <span class="art-float f2">🏁</span>
+        </div>
+        <h2 class="card-title zy-line" aria-label="機器人走迷宮">
+          <span class="zy"><span class="zy-han">機</span><span class="zy-bpmf" aria-hidden="true"><span class="zy-col"><span>ㄐ</span><span>ㄧ</span></span></span></span>
+          <span class="zy"><span class="zy-han">器</span><span class="zy-bpmf" aria-hidden="true"><span class="zy-col"><span>ㄑ</span><span>ㄧ</span></span><span class="zy-tone">ˋ</span></span></span>
+          <span class="zy"><span class="zy-han">人</span><span class="zy-bpmf" aria-hidden="true"><span class="zy-col"><span>ㄖ</span><span>ㄣ</span></span><span class="zy-tone">ˊ</span></span></span>
+          <span class="zy"><span class="zy-han">走</span><span class="zy-bpmf" aria-hidden="true"><span class="zy-col"><span>ㄗ</span><span>ㄡ</span></span><span class="zy-tone">ˇ</span></span></span>
+          <span class="zy"><span class="zy-han">迷</span><span class="zy-bpmf" aria-hidden="true"><span class="zy-col"><span>ㄇ</span><span>ㄧ</span></span><span class="zy-tone">ˊ</span></span></span>
+          <span class="zy"><span class="zy-han">宮</span><span class="zy-bpmf" aria-hidden="true"><span class="zy-col"><span>ㄍ</span><span>ㄨ</span><span>ㄥ</span></span></span></span>
+        </h2>
+        <p class="card-desc">按住機器人一口氣走到終點！手不能抬起來、也不能碰到牆壁喔！</p>
+        <div class="card-cta">▶ 玩機器人走迷宮</div>
+      </a>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const STORAGE_KEY_STARS = 'kid_memory_total_stars_v1';
+      const el = document.getElementById('hub-total-stars');
+      try {
+        el.textContent = String(Number(localStorage.getItem(STORAGE_KEY_STARS) || '0'));
+      } catch {
+        el.textContent = '0';
+      }
+
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.protocol === 'http:')) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
